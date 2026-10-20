@@ -1,58 +1,63 @@
-**Quantitative Research | Machine Learning | Data Science**
+# Quantitative Research & Trading
 
-I am an applied data scientist and quantitative researcher with an M.S. in Applied Data Science from the University of Southern California and a B.S. in Statistics and Data Science from the University of California, Santa Barbara.
+My background combines statistics and stochastic processes, financial markets, and machine learning. I hold an M.S. in Applied Data Science from USC and a B.S. in Statistics and Data Science from UC Santa Barbara. As a WorldQuant BRAIN Research Consultant, I research systematic equity signals; my independent work also covers derivatives valuation, volatility, market microstructure, and trading strategy evaluation.
 
-I currently research systematic equity signals as a WorldQuant BRAIN Research Consultant. My interests sit at the intersection of statistical modeling, machine learning, financial markets, and reproducible research.
+I work across the research process: forming an economic hypothesis, translating it into a model, testing it against data, and examining whether the result survives robustness checks, portfolio overlap, and execution costs. The projects below connect that research with Python implementations and documented experiments.
 
-I have engaged in independent discretionary options trading since October 2024, with a focus on volatility, option pricing, Greeks, position construction, and risk management.
+## Education & Quantitative Foundation
 
-## Education
+**University of Southern California — Viterbi School of Engineering**  
+M.S. in Applied Data Science · January 2026
 
-- **M.S. Applied Data Science**, University of Southern California (2026)  
-  Coursework: Data Mining, Machine Learning, Database Systems, Bias in Large Language Models
+Graduate coursework in **Machine Learning, Data Mining, Database Systems, and Bias in Large Language Models** complemented my undergraduate statistical training with predictive modeling, data systems, and model evaluation.
 
-- **B.S. Statistics and Data Science**, University of California, Santa Barbara  
-  Coursework: Stochastic Processes I & II, Differential Equations, Nonparametric Methods, Experimental Design, Python and Object-Oriented Programming, Loss Models, Derivative Markets, Fixed Income Markets, Regression Analysis
+**University of California, Santa Barbara**  
+B.S. in Statistics and Data Science
 
-## Selected Work
+My undergraduate coursework spans three foundations of quantitative finance:
 
-### Quantitative Research and Financial Modeling
+- **Stochastic and mathematical modeling:** Stochastic Processes I & II, Differential Equations, and Loss Models.
+- **Statistical inference and empirical research:** Regression Analysis, Nonparametric Methods, and Experimental Design.
+- **Markets and implementation:** Derivative Markets, Fixed Income Markets, and Python and Object-Oriented Programming.
 
-- **[Derivatives Pricing & Risk](https://github.com/mpmsds123/derivatives-pricing-risk)**  
-  End-to-end chain from market quotes to a risk number: a 40-year SOFR OIS curve bootstrapped from SR3 futures and swaps under exact market conventions, a SABR calibration of the SPY implied-volatility surface with static-arbitrage diagnostics, Greek P&L attribution on an eight-leg option book with FRTB PLA testing, and a VaR/ES and stress-testing framework documented to SR 11-7. Second-order Greek terms cut unexplained P&L by 87.6%; the validation report states the framework's failures alongside its results.
+This training connects probability and inference with the instruments being modeled, while my research projects apply those foundations to signal selection, pricing, and portfolio decisions.
 
-- **[Alpha Research Orchestrator](https://github.com/mpmsds123/Alpha-Research-Pipeline)**  
-  Offline-first, evidence-gated research engine for WorldQuant BRAIN alpha research. A SQLite ledger records every candidate's identity, state transitions, and gate decisions, so every surviving alpha is reconstructable and auditable rather than a black box; deterministic code owns validation, routing, and limits, while an LLM can only propose. Ships a CLI and a local MCP server — no submission capability, every candidate stops at human review. Built on this pipeline: [36 equity alphas](https://github.com/mpmsds123/worldquant-iqc-2026) for WorldQuant IQC 2026, finishing 578th of 152,452 participants globally (top 0.4%).
+## Quantitative Research & Trading Experience
 
-- **[IMC Prosperity 4 Review](https://github.com/mpmsds123/imc-prosperity-4-review)**  
-  Reconstructed and evaluated trading strategies across market making, options, auctions, and multi-asset relative value using market replay, order reconciliation, and P&L attribution.
+### WorldQuant — Competition Research & Research System Design
 
-### Machine Learning and Data Systems
+As a **WorldQuant BRAIN Research Consultant**, I research equity signals across price and volume, fundamentals, analyst estimates, options, earnings, news, and sentiment. My work includes hypothesis generation, simulation, turnover and robustness analysis, and correlation-aware selection.
 
-- **[Audio Event Detection and Notification System](https://github.com/mpmsds123/dsci560_final_project)**  
-  Group project integrating mobile audio collection, AWS EC2, SageMaker inference, and automated alerts. I was responsible for data preprocessing and model training.
+In the **2026 International Quant Championship**, I ranked **578th of 22,085 Stage 2 teams worldwide and 15th in the United States**. I selected **36 submitted alphas from 31,448 simulations**, comparing dataset-led exploration, systematic sweeps, paper-inspired ideas, and LLM-assisted research. The final competition ranking used an out-of-sample score; the individual alpha diagnostics in the [research case study](https://github.com/mpmsds123/worldquant-iqc-2026) are in-sample platform results.
 
-- **[Hybrid Recommendation System](https://github.com/mpmsds123/hybrid-recommender-system)**  
-  Built a PySpark-based rating prediction pipeline combining collaborative filtering with XGBoost and gradient-boosting models using user, business, check-in, photo, and interaction features.
+My research from **April 2026 to the present** has also led me to design two systems addressing different parts of alpha discovery:
 
-- **[Two-Stage Recommender, Bandit & A/B Evaluation](https://github.com/mpmsds123/feed-reco-lab)**  
-  Extends the recommender above into a full ranking system: CF retrieval → LambdaMART learning-to-rank → LinUCB contextual-bandit re-ranking → offline A/B evaluation. On the real 455K-rating Yelp dataset, item-CF retrieval beats a popularity baseline by 3.8x NDCG@10; the A/B harness adds CUPED variance reduction and always-valid (mSPRT) significance testing.
+- **[Adaptive Alpha Scanner](https://github.com/mpmsds123/alpha-scanner) — Where should the next backtest be spent?** I designed a sequential experiment combining Wald sequential probability ratio testing, diverse dataset screening, and adaptive field prioritization to allocate a fixed simulation budget. The public implementation demonstrates sampling, stopping, budget control, and resumability, with explicit treatment of dependence and selection bias.
+- **[Alpha Factory](https://github.com/mpmsds123/Alpha-Factory) — How can research hypotheses be generated and refined systematically?** I built an LLM-guided workflow that interprets field semantics, proposes testable hypotheses, and uses measured failures to guide bounded revisions. Deterministic software controls validation, deduplication, budgets, stopping rules, and human review; an experiment ledger records candidate lineage and decisions. The documented run covers **102 ideas and 523 backtests**; no candidate has passed the complete acceptance criteria.
 
-- **[Credit Portfolio Analytics](https://github.com/mpmsds123/credit-portfolio-analytics)**  
-  End-to-end consumer-credit case study: SQL portfolio analytics, a PD model (logistic regression + XGBoost, AUC 0.767) with a fair-lending disparate-impact check, decile-level risk-return pricing, and KMeans customer segmentation, delivered as a dashboard and a one-page executive summary. Declining or repricing the riskiest 40% of the book lifts modeled portfolio profit by 184%.
+Together, these projects extend my signal research into the design of research methods and software: deciding where to search, structuring experiments, and retaining the evidence needed to evaluate each result.
 
-## Highlights
+### IMC Prosperity 4 — Trading Competition
 
-- WorldQuant International Quant Championship 2026: **top 0.4% globally**
-- IMC Prosperity 4: **top 3.1% overall**, 10th in China
-- Independent discretionary options trading experience since October 2024
-- Experience researching equity signals across 10 global regions and 50,000+ data fields
-- Experience analyzing semiconductor telemetry and test logs with Python and SQL
+**572nd of 18,803 teams overall (top 3.1%) · 10th in China · 225th in the manual track.** Across five rounds, I developed trading algorithms and made decisions involving quoting, inventory, options, auctions, and portfolio construction. My [competition retrospective](https://github.com/mpmsds123/imc-prosperity-4-review) reconstructs original submissions against exchange logs and examines fair value, signal persistence, liquidity, and execution costs, distinguishing competition results from subsequent research.
 
-## Tools
+### Independent Options Trading — Since October 2024
 
-- **Programming:** Python, SQL, R
-- **Machine Learning:** PyTorch, scikit-learn, XGBoost, statsmodels
-- **Data:** pandas, NumPy, SciPy, PySpark, Polars
-- **Cloud and Systems:** AWS EC2, SageMaker, Git
-- **Quantitative Methods:** option pricing and Greeks, volatility-surface modeling, interest-rate curve construction, market microstructure, stochastic processes, time-series analysis, Monte Carlo simulation, numerical optimization, statistical arbitrage, backtesting, and P&L attribution
+I trade options discretionarily, with a focus on volatility, option pricing, Greeks, position construction, and risk management. This experience informs the questions I explore in derivatives research: how exposures evolve, what drives P&L, and where pricing approximations become unreliable.
+
+## Selected Quantitative Projects
+
+### [Derivatives Pricing & Risk](https://github.com/mpmsds123/derivatives-pricing-risk)
+
+A connected valuation framework spanning SOFR curve construction, SABR volatility calibration, option pricing, Greeks, P&L attribution, and portfolio risk. The central case prices an eight-leg SPY option book and compares Greek approximations with full repricing. Second-order terms reduce mean unexplained daily P&L from **$348 to $43** in the documented study; stress tests expose where the local approximation breaks down. The repository includes calibration diagnostics, VaR/ES backtests, and model limitations.
+
+## Selected Machine Learning & Data Science
+
+**[Two-Stage Recommendation, Bandits & Experimentation](https://github.com/mpmsds123/feed-reco-lab)** — A recommendation research pipeline combining collaborative-filtering retrieval, LambdaMART ranking, contextual bandits, and offline experimentation. On the documented Yelp evaluation, item-CF retrieval outperformed both the popularity baseline and the two-stage ranker, making model comparison and diagnosis central to the study.
+
+**[Credit Portfolio Analytics](https://github.com/mpmsds123/credit-portfolio-analytics)** — A consumer-credit case study connecting SQL portfolio analysis, default modeling, risk-return pricing, and customer segmentation. It translates model scores into policy scenarios and an executive dashboard, with **AUC 0.767** on the reported evaluation and explicitly stated economic assumptions.
+
+## Technical Toolkit
+
+**Python · SQL · R**  
+NumPy, pandas, SciPy, statsmodels, scikit-learn, XGBoost, PyTorch, PySpark; SQLAlchemy, SQLite, Pydantic, Git, AWS EC2, and SageMaker.
