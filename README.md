@@ -7,7 +7,7 @@ I work across the research process: forming an economic hypothesis, translating 
 ## Education & Quantitative Foundation
 
 **University of Southern California — Viterbi School of Engineering**  
-M.S. in Applied Data Science · January 2026
+M.S. in Applied Data Science · December 2025
 
 Graduate coursework in **Machine Learning, Data Mining, Database Systems, and Bias in Large Language Models** complemented my undergraduate statistical training with predictive modeling, data systems, and model evaluation.
 
